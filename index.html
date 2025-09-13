@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RU Token</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1c1c1c, #2a2a2a);
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Flu arka plan sosyal medya ikonları */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://cdn.pixabay.com/photo/2017/03/12/13/41/social-2136641_1280.png') no-repeat center center;
+      background-size: cover;
+      opacity: 0.05;
+      filter: blur(12px);
+      z-index: -1;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, #ff4da6, #0099ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff4da6;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at top, #ff4da6aa, #0099ffaa, transparent 70%);
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://cdn.pixabay.com/photo/2017/03/27/14/56/girl-2179281_1280.png') no-repeat center bottom;
+      background-size: 200px;
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff4da6, #0099ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      color: #ddd;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      background: linear-gradient(90deg, #ff4da6, #0099ff);
+      color: #fff;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff4da6, #0099ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    section p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .feature-box i {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #ff4da6;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-6px);
+    }
+
+    .roadmap {
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .roadmap-item {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .roadmap-item h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #ff4da6;
+    }
+
+    .roadmap-item p {
+      margin: 0;
+      color: #ccc;
+    }
+
+    .whitepaper a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background: #0099ff;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .whitepaper a:hover {
+      background: #007acc;
+    }
+
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; gap: 10px; }
+      .hero h2 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .hero::before { background-size: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <h1>RU Token</h1>
+    <nav>
+      <ul>
+        <li><a href="#why">Why RU?</a></li>
+        <li><a href="#vision">Sector Vision</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#whitepaper">Whitepaper</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>RU Token</h2>
+    <p>
+      <strong>RU</strong> is an innovative cryptocurrency designed for content creators.  
+      Platforms like <strong>OnlyFans</strong>, <strong>Fansly</strong>, and <strong>Instagram</strong>  
+      handle billions of dollars in transactions every day. RU tokenizes this subscription economy  
+      and brings creators’ revenue into the blockchain ecosystem.
+    </p>
+    <a class="btn" href="https://coinbook.fun/token/FY3t1397CsCKXu59YEYWSPkuR9RPBKepY4HoXHtjcoin" target="_blank">
+      Support Here
+    </a>
+  </section>
+
+  <!-- Why RU -->
+  <section id="why">
+    <h2>Why RU?</h2>
+    <div class="features">
+      <div class="feature-box">
+        <i class="fas fa-coins"></i>
+        <h3>Tokenized Economy</h3>
+        <p>Subscription payments and fan support can now be managed securely and transparently on the blockchain.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-users"></i>
+        <h3>Creator Empowerment</h3>
+        <p>RU allows creators to build their own communities and maximize subscription revenue.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-globe"></i>
+        <h3>Global Reach</h3>
+        <p>Fans worldwide can easily support their favorite creators using cryptocurrency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section id="vision">
+    <h2>Sector Vision</h2>
+    <p>
+      Social media and subscription platforms are among the fastest-growing sectors in the digital economy.  
+      Platforms like <strong>OnlyFans</strong> generate billions in annual transactions.  
+      RU Token brings this economic volume into the crypto ecosystem, creating new opportunities  
+      for both creators and investors.
+    </p>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <h3>Q3 2025 – Launch</h3>
+        <p>RU Token goes live and the initial community is established.</p>
+      </div>
+      <div class="roadmap-item">
+        <h3>Q4 2025 – Integration</h3>
+        <p>First collaborations with OnlyFans, Fansly, and Instagram content creators.</p>
+      </div>
+      <div class="roadmap-item">
+        <h3>Q1 2026 – Expansion</h3>
+        <p>Global marketing campaigns, influencer partnerships, and exchange listings.</p>
+      </div>
+      <div class="roadmap-item">
+        <h3>Q2 2026 – Ecosystem</h3>
+        <p>Direct subscription payment integration using RU Token on content platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Whitepaper -->
+  <section id="whitepaper" class="whitepaper">
+    <h2>Whitepaper</h2>
+    <p>
+      Explore the technical details, vision, and sector opportunities of RU Token in our whitepaper.
+    </p>
+    <a href="#" target="_blank">View Whitepaper (PDF)</a>
+  </section>
+
+  <footer>
+    © 2025 RU Token. All rights reserved.
+  </footer>
+</body>
+</html>
